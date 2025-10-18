@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NOVA CAPS — Demo Site</title>
+<style>
+:root{--teal:#16687a;--accent:#0f4860;--muted:#e9e9ea;--card-border:#183a44}
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{margin:0;color:#06282b}
+header{background:var(--teal);color:#fff;padding:18px 28px;border-radius:8px;margin:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .badge{width:64px;height:64px;border-radius:8px;background:#fff;display:grid;place-items:center;color:var(--teal);font-weight:700}
+.brand{font-size:28px;letter-spacing:2px}
+nav{background:var(--muted);padding:18px;border-radius:10px;margin:18px;display:flex;align-items:center;justify-content:space-between}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{color:#000;text-decoration:none;font-weight:700}
+.icon-row{display:flex;gap:14px;align-items:center}
+.icon-btn{background:transparent;border:none;cursor:pointer;font-size:18px}
+
+
+main{max-width:1200px;margin:10px auto;padding:6px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:18px}
+.product{border:3px solid #12343a;padding:18px;border-radius:4px;background:#fff;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.mockup{height:180px;border-radius:4px;display:block}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.btn{background:var(--teal);color:#fff;padding:10px 14px;border-radius:6px;border:none;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+
+
+footer{background:var(--teal);color:#fff;padding:28px;border-radius:6px;margin:18px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 120px;gap:18px;align-items:center}
+a.white{color:#fff;text-decoration:underline}
+
+
+/* cart modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:80}
+.modal .panel{background:#fff;padding:18px;border-radius:8px;width:92%;max-width:560px}
+.cart-list{max-height:300px;overflow:auto;margin:12px 0}
+.cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}
+
+
+/* search */
+.search-bar{display:flex;gap:8px;align-items:center}
+input[type=search]{padding:10px;border-radius:6px;border:1px solid #ccc;flex:1}
+
+
+/* responsive */
+@media(max-width:900px){
+.products{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+.products{grid-template-columns:1fr}
+.topbar{flex-direction:column;align-items:flex-start}
+nav{flex-direction:column;gap:12px}
+.nav-links{gap:12px}
+}
+
+
+/* product color styles to mimic mockup */
+.p-gray .mockup{background:linear-gradient(180deg,#c8c9cb,#6b6c6e);border:6px solid #f0f0f0}
+.p-red .mockup{background:linear-gradient(180deg,#ffb3b3,#7a2121);border:6px solid #fff}
+.p-blue .mockup{background:linear-gradient(180deg,#e6f5ff,#7fb6da);border:6px solid #fff}
+
+
+.count-badge{background:#ff4d4f;color:#fff;padding:4px 8px;border-radius:99px;font-weight:700}
+</style>
+</head>
+<body>
+
+
+<header>
+<div class="topbar">
+<div class="logo">
+<div class="badge">NOVA<br>CAPS</div>
+<div>
+<div class="brand">~ NOVA CAPS ~</div>
+<div style="font-size:12px;margin-top:6px;">"UPGRADE YOUR TOUCH"</div>
+</div>
+</div>
+<div class="icon-row">
+<button class="icon-btn" id="aboutBtn">ABOUT US</button>
+</div>
